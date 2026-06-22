@@ -42,39 +42,38 @@
 
         <div class="booking-form">
 
-            <input type="text" placeholder="Full Name">
+            <input type="text" id="name" placeholder="Full Name">
 
-            <input type="tel" placeholder="Phone Number">
+<input type="tel" id="phone" placeholder="Phone Number">
 
-            <select>
-                <option>Select a Service</option>
-                <option>Wig Installation</option>
-                <option>Wash</option>
-                <option>Wig Revamp</option>
-                <option>Customization</option>
-                <option>Wig Making</option>
-                <option>Artificial Dreadlocks</option>
-                <option>Sew-In</option>
-                <option>Ponytail</option>
-                <option>Eyelashes</option>
-                <option>Lenses</option>
-                <option>Glitter Roses</option>
-            </select>
+<select id="service">
+    <option>Select a Service</option>
+    <option>Wig Installation</option>
+    <option>Wash</option>
+    <option>Wig Revamp</option>
+    <option>Customization</option>
+    <option>Wig Making</option>
+    <option>Artificial Dreadlocks</option>
+    <option>Sew-In</option>
+    <option>Ponytail</option>
+    <option>Eyelashes</option>
+    <option>Lenses</option>
+    <option>Glitter Roses</option>
+</select>
 
-            <input type="date">
+<input type="date" id="date">
 
-            <input type="time">
+<input type="time" id="time">
 
-            <textarea
-                rows="5"
-                placeholder="Additional Notes">
-            </textarea>
+<textarea
+    id="notes"
+    rows="5"
+    placeholder="Additional Notes">
+</textarea>
 
-            <a href="https://wa.me/27664557536"
-               class="btn"
-               target="_blank">
-               Book via WhatsApp
-            </a>
+             <button class="btn" onclick="sendWhatsApp()">
+    Book via WhatsApp
+</button>
 
         </div>
 
@@ -98,6 +97,37 @@
 
     </div>
 </footer>
+
+<script>
+function sendWhatsApp() {
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let notes = document.getElementById("notes").value;
+
+    let message =
+`Hello Gubayi's Dollhouse,
+
+I would like to book an appointment.
+
+Full Name: ${name}
+Phone Number: ${phone}
+Service: ${service}
+Date: ${date}
+Time: ${time}
+Additional Notes: ${notes}
+
+Thank you.`;
+
+    let whatsapp =
+`https://wa.me/27664557536?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsapp, "_blank");
+}
+</script>
 
 </body>
 </html>

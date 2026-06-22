@@ -53,11 +53,11 @@
 
 <p class="price">R1 800</p>
 
-                <a href="https://wa.me/27664557536"
-                   class="btn"
-                   target="_blank">
-                   Buy Now
-                </a>
+<button class="btn"
+        onclick="buyProduct('Luxury Body Wave Wig', 'R1800')">
+    Buy Now
+</button>
+
             </div>
 
             <div class="product-card">
@@ -71,11 +71,11 @@
 
 <p class="price">R250</p>
 
-                <a href="https://wa.me/27664557536"
-                   class="btn"
-                   target="_blank">
-                   Buy Now
-                </a>
+                <button class="btn"
+        onclick="buyProduct('Contact Lenses', 'R250')">
+    Buy Now
+</button>
+
             </div>
 
         </div>
@@ -100,6 +100,28 @@
 
     </div>
 </footer>
+
+<script>
+function buyProduct(product, price) {
+
+    let message =
+`Hello Gubayi's Dollhouse,
+
+I would like to order:
+
+Product: ${product}
+Price: ${price}
+
+Please assist me with payment and delivery options.
+
+Thank you.`;
+
+    let whatsapp =
+`https://wa.me/27664557536?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsapp, "_blank");
+}
+</script>
 
 </body>
 </html>
